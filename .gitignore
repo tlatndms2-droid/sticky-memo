@@ -1,0 +1,7 @@
+node_modules/
+main.js
+/styles.css
+test-vault/
+.claude/worktrees/
+/sticky-memo-*.html
+/memo-position-compare.html

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>스티키 메모 개발 계획서</title>
+<style>
+:root{color-scheme:light;--ink:#1d1b22;--sub:#5b5763;--line:#dedbe3;--y:#f8dc74;--acc:#5f35c9;
+--A:#f6e6a6;--Al:#b98a12;--B:#ddd2fb;--Bl:#7a4be8;--C:#c5e6cb;--Cl:#3b8f4f;--D:#f8cfdc;--Dl:#cc4d79;--E:#dcdcdc;--El:#6d6d6d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.7 Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.in{max-width:1240px;margin:auto;padding:0 max(3vw,16px)}
+header{background:var(--y);padding:40px 0 34px}
+h1{font-size:clamp(32px,4.2vw,50px);line-height:1.12;font-weight:800;letter-spacing:-.03em}
+header p{font-size:18px;margin-top:12px;max-width:44em}
+header small{display:block;font-size:15px;margin-top:8px}
+.board{background:#fff;border-radius:14px;margin-top:24px;padding:18px 20px 20px}
+.steps{display:flex;flex-wrap:wrap;gap:6px}
+.steps button{border:1px solid #bdb8c6;background:#fff;border-radius:8px;padding:7px 13px;font-size:15px;line-height:1.5}
+.steps button:hover{border-color:var(--ink)}
+.steps button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.sc{overflow-x:auto;margin-top:8px}
+#g{display:block;width:100%;min-width:980px;height:auto;font-family:inherit}
+#g [data-s]{transition:opacity .2s}#g .off{opacity:.13}
+#g text{fill:var(--ink);font-size:15px}#g .b{font-weight:700}#g .s{font-size:13.5px;fill:var(--sub)}
+.now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;border-top:1px solid var(--line);margin-top:8px;padding-top:18px}
+.now h2{font-size:21px;margin:0 0 8px;line-height:1.35}
+.now dl{margin:0;display:grid;grid-template-columns:64px minmax(0,1fr);gap:7px 12px;font-size:15.5px;line-height:1.6}
+.now dt{font-weight:700}.now dd{margin:0}
+.tree{font-size:15px;line-height:1.5}
+.tree b{display:block;margin-bottom:8px}
+.f{display:flex;align-items:center;gap:9px;padding:5px 0}
+.f svg{width:20px;height:17px;flex:none}
+.f span{color:var(--sub);font-size:14px;margin-left:auto;text-align:right}
+.sub{margin-left:9px;padding-left:18px;border-left:2px solid var(--line)}
+section{padding:52px 0 0}
+h2.h{font-size:28px;line-height:1.3;font-weight:800;letter-spacing:-.02em}
+h2.h+p{margin-top:8px;max-width:46em}
+.t{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.6}
+th{text-align:left;font-size:14px;color:var(--sub);border-bottom:2px solid var(--ink);padding:6px 14px 6px 0;font-weight:600}
+td{border-bottom:1px solid var(--line);padding:11px 14px 11px 0;vertical-align:top}
+.tag{display:inline-block;border-radius:6px;padding:1px 10px;font-weight:700;white-space:nowrap;border:1.5px solid}
+.map{display:grid;grid-template-columns:minmax(0,1.35fr) 30px minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr);align-items:center;margin-top:22px}
+.map .bx{border:1.5px solid #bdb8c6;border-radius:12px;padding:15px;font-size:14.5px;line-height:1.55;align-self:stretch}
+.map .bx>b{display:block;font-size:17px;margin-bottom:8px}
+.map .ar{text-align:center;font-size:24px}
+.wt{border-radius:8px;padding:6px 10px;margin-top:6px;border:1.5px solid}
+.wt b{display:block}
+.map .ink{background:var(--ink);color:#fff;border-color:var(--ink)}
+.map .dash{border-style:dashed}
+.cyc{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:22px;counter-reset:c}
+.cyc li{counter-increment:c;background:#f3f1f6;padding:14px 16px 16px;font-size:15px;line-height:1.55}
+.cyc li b{display:block;font-size:17px}.cyc li b::before{content:counter(c) ". "}
+.cyc .you{background:var(--y)}
+.cyc em{display:block;font-style:normal;font-size:14px;color:var(--sub);margin-bottom:3px}.cyc .you em{color:var(--ink)}
+.back{margin-top:10px;font-size:15px}
+.gate{list-style:none;margin-top:18px}
+.gate li{display:grid;grid-template-columns:260px minmax(0,1fr);gap:4px 20px;border-bottom:1px solid var(--line);padding:12px 0}
+.gate b::before{content:"";display:inline-block;width:11px;height:11px;background:var(--y);border:2px solid var(--ink);transform:rotate(45deg);margin-right:13px}
+footer{padding:44px 0 60px;color:var(--sub);font-size:15px}
+@media(max-width:900px){.now,.map{grid-template-columns:minmax(0,1fr)}.map .ar{transform:rotate(90deg);padding:4px}.cyc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cyc,.gate li{grid-template-columns:minmax(0,1fr)}.board{padding:14px}.f{flex-wrap:wrap}.f span{margin-left:29px;text-align:left;width:100%}}
+@media(prefers-reduced-motion:reduce){#g [data-s]{transition:none}}
+</style></head><body>
+<header><div class="in">
+<h1>기반을 먼저 만들고, PR로 합쳐 공개합니다</h1>
+<p>총괄 세션이 메모의 공통 기반을 만든 뒤, 워크트리 세션 다섯 개가 두 번에 나눠 기능을 만듭니다. 다 된 것부터 GitHub PR로 하나씩 합치고, 전체 검수를 통과하면 릴리즈합니다.</p>
+<small>스티키 메모 개발 계획서 · 검토용 · 2026년 12월 24일 · 아직 코드를 쓰거나 세션을 나누지 않았습니다.</small>
+<div class="board">
+<div class="steps" id="st" role="group" aria-label="진행 단계 고르기"></div>
+<div class="sc" tabindex="0" aria-label="진행 과정 그림"><svg id="g" viewBox="0 0 1330 372" role="img" aria-label="master에서 기반을 만들고 A, B, C로 나눠 하나씩 PR로 합친 뒤, D와 E로 나눠 합치고 전체 검수와 공개 릴리즈로 끝나는 그림"></svg></div>
+<div class="now"><div aria-live="polite"><h2 id="nt"></h2><dl id="nd"></dl></div><div class="tree" id="tr"></div></div>
+</div></div></header>
+<main class="in">
+<section><h2 class="h">워크트리 구조</h2>
+<p>워크트리는 같은 프로젝트를 따로 펼쳐 둔 작업 폴더입니다. 세션마다 폴더와 시험 볼트가 따로 있어 서로 덮어쓰지 않습니다.</p>
+<div class="map"><div class="bx"><b>세션마다 따로</b><div id="wts"></div></div><div class="ar" aria-hidden="true">→</div>
+<div class="bx" style="background:var(--y);border-color:var(--ink)"><b>GitHub PR</b>세션이 올린 기능을 총괄이 리뷰하는 곳입니다. 허락하신 PR만 병합합니다.</div><div class="ar" aria-hidden="true">→</div>
+<div class="bx ink"><b>master</b>병합된 기능이 모이는 기준 코드입니다. 총괄 세션의 프로젝트 폴더로 받아 옵니다.</div><div class="ar" aria-hidden="true">→</div>
+<div class="bx"><b>Obsidian Sandbox</b>합칠 때마다 지금까지의 기능을 모두 다시 확인하는 시험용 볼트입니다.</div><div class="ar" aria-hidden="true">→</div>
+<div class="bx dash"><b>릴리즈와 실제 볼트</b>모든 검수가 끝나고 허락하신 뒤에만 공개하거나 넣습니다.</div></div></section>
+
+<section><h2 class="h">누가 무엇을 맡나</h2><p>각 세션은 자기 폴더의 코드와 스타일만 고칩니다. SM은 요구사항, AT는 완료 기준 번호로 디자인 기획서와 같습니다.</p>
+<div class="t"><table><tr><th>세션</th><th>만드는 것</th><th>고치는 곳</th><th>요구사항</th><th>통과할 기준</th></tr><tbody id="who"></tbody></table></div></section>
+
+<section><h2 class="h">나누기 전에 기반이 통과할 것</h2><p>하나라도 안 되면 다섯 세션이 모두 영향을 받습니다. 해결하기 전에는 나누지 않습니다.</p>
+<div class="t"><table><tr><th>확인</th><th>왜 먼저 하나</th></tr>
+<tr><td><b>플러그인을 삭제해도 메모가 남는다</b></td><td>저장 위치를 나중에 바꾸면 이미 쓴 메모를 옮겨야 합니다.</td></tr>
+<tr><td><b>메모가 본문과 함께 스크롤된다</b></td><td>고정, 원문으로, 끌어서 열기가 모두 이 위치 계산을 씁니다.</td></tr>
+<tr><td><b>md 이름을 바꾸거나 옮겨도 따라간다</b></td><td>메모와 노트를 잇는 방식이 여기서 정해집니다.</td></tr>
+<tr><td><b>껐다 켜도 메모 한 장이 그대로다</b></td><td>모든 기능이 같은 저장 방식을 씁니다.</td></tr></table></div></section>
+
+<section><h2 class="h">세션 하나가 끝날 때까지</h2><p>다섯 세션이 모두 같은 순서를 밟습니다. 노란 칸에서만 답해 주시면 됩니다.</p>
+<ol class="cyc"><li><em>기능 세션</em><b>받기</b>최신 master에서 시작</li><li><em>기능 세션</em><b>만들기</b>맡은 폴더만 고치고 빌드</li><li><em>기능 세션</em><b>써 보기</b>자기 시험 볼트에서 완료 기준 확인</li><li><em>기능 세션</em><b>PR 열기</b>자기 브랜치에 커밋해 GitHub에 올리기</li><li><em>총괄</em><b>코드 리뷰</b>문제가 있으면 고칠지 여쭤보고 2번으로</li><li class="you"><em>사용자</em><b>병합할지 결정</b>시험과 리뷰 결과를 보고 답하기</li><li><em>총괄</em><b>병합</b>PR을 병합하고 새 master를 받아 빌드</li><li><em>총괄</em><b>다시 확인</b>Sandbox에서 앞선 기능까지 전부</li></ol>
+<p class="back">하나를 합치면 남은 세션은 새 master를 받아 다시 확인한 뒤 다음 차례가 됩니다. 그래서 어긋난 곳을 합치기 전에 찾을 수 있습니다.</p></section>
+
+<section><h2 class="h">공개 릴리즈까지</h2><p>완료 기준 26개를 모두 통과한 뒤 총괄이 진행합니다. 옵시디언 커뮤니티 플러그인 등록은 이번 범위가 아닙니다.</p>
+<div class="t"><table><tr><th>순서</th><th>하는 일</th></tr><tr><td><b>설명과 라이선스</b></td><td>설치 방법을 적은 README와 라이선스를 넣습니다. 라이선스 종류는 그때 골라 주시면 됩니다.</td></tr><tr><td><b>개인 정보 확인</b></td><td>파일과 커밋 기록에 실제 노트 내용, 이메일, 비밀 값이 없는지 봅니다.</td></tr><tr><td><b>저장소 공개</b></td><td>비공개로 두었던 GitHub 저장소를 허락받고 공개로 바꿉니다.</td></tr><tr><td><b>릴리즈</b></td><td>버전 1.0.0에 main.js, manifest.json, styles.css를 붙입니다.</td></tr><tr><td><b>설치 확인</b></td><td>올린 파일을 새로 받아 Sandbox에 설치하고, BRAT으로도 설치해 봅니다.</td></tr></table></div></section>
+
+<section><h2 class="h">여쭤보는 때</h2><ul class="gate"><li><b>GitHub 저장소를 만들기 전</b><span>이름과 공개 여부</span></li><li><b>세션을 나누기 전</b><span>1차 세 개, 2차 두 개를 시작할 때 각각. 브랜치를 올리고 PR을 여는 것까지 함께</span></li><li><b>리뷰 문제를 고치기 전</b><span>찾은 문제를 쉬운 말로 알려 드린 뒤</span></li><li><b>PR을 병합하기 전</b><span>기반 한 번, 기능마다 한 번씩 다섯 번</span></li><li><b>워크트리를 정리하기 전</b><span>무엇이 지워지는지 알려 드린 뒤</span></li><li><b>실제 볼트에 넣기 전</b><span>완료 기준 26개를 모두 확인한 뒤</span></li><li><b>공개하고 릴리즈하기 전</b><span>저장소를 공개로 바꾸는 것과 릴리즈를 올리는 것</span></li></ul></section>
+</main>
+<footer class="in">모바일, 읽기 모드, 캔버스 안의 md 카드, 옵시디언 커뮤니티 플러그인 등록은 이번 범위가 아닙니다.</footer>
+<script>
+{
+const $ = i => document.getElementById(i);
+const W = { A: ['메모 카드', '마크다운, 색, 크기, 접기, 위치, 고정, 겹침 순서', 'card', 'SM-02~04, 09~13', 'AT-02, 03, 06~09'], B: ['메모 목록', '색 필터, 순서, 끌어서 열기, 여러 개 선택', 'list', 'SM-18~25', 'AT-12~15'], C: ['만들기와 원문', '우클릭, 명령어, 가운데 생성, 원문으로', 'create, source', 'SM-05~08, 14~17', 'AT-04, 05, 10, 11'], D: ['compile md', '고르기, 미리보기, 순서, 새 md 만들기', 'compile', 'SM-26~30', 'AT-16, 17'], E: ['휴지통', '되돌리기, 복구, 완전 삭제, 삭제된 노트의 메모', 'trash', 'SM-31~35', 'AT-18~20'] };
+const col = k => 'background:var(--' + k + ');border-color:var(--' + k + 'l)';
+// 진행 그림. s는 몇 번째 단계에 나타나는지
+const M = 92, seg = (s, a, b) => `<path data-s="${s}" d="M${a} ${M}H${b}" stroke="#1d1b22" stroke-width="7"/>`;
+const node = (s, x, t, u) => `<g data-s="${s}"><circle cx="${x}" cy="${M}" r="11" fill="#fff" stroke="#1d1b22" stroke-width="5"/><text class="b" x="${x}" y="${M - 38}" text-anchor="middle">${t}</text><text class="s" x="${x}" y="${M - 20}" text-anchor="middle">${u}</text></g>`;
+const ask = (s, x) => `<path data-s="${s}" d="M${x} ${M - 10}l10 10-10 10-10-10z" fill="#f8dc74" stroke="#1d1b22" stroke-width="2.5"/>`;
+const lane = (k, s, m, x0, x1, x2, xm, y) => `<g data-s="${s}"><path d="M${x0} ${M}C${x0 + 34} ${M} ${x1 - 40} ${y} ${x1} ${y}" fill="none" stroke="var(--${k}l)" stroke-width="4"/><rect x="${x1}" y="${y - 26}" width="${x2 - x1}" height="52" rx="10" fill="var(--${k})" stroke="var(--${k}l)" stroke-width="2"/><text class="b" x="${x1 + 14}" y="${y + 5}">${k}  ${W[k][0]}</text></g><g data-s="${m}"><path d="M${x2} ${y}C${x2 + 34} ${y} ${xm - 24} ${M + 40} ${xm} ${M + 14}" fill="none" stroke="var(--${k}l)" stroke-width="4"/><circle cx="${xm}" cy="${M}" r="15" fill="var(--${k})" stroke="#1d1b22" stroke-width="3"/><text class="b" x="${xm}" y="${M + 5}" text-anchor="middle">${k}</text></g>`;
+$('g').innerHTML = `<text class="b" x="10" y="24">master · 총괄 세션</text>` + seg(1, 50, 232) + seg(2, 232, 300) + seg(3, 300, 735) + seg(4, 735, 800) + seg(5, 800, 1075) + seg(6, 1075, 1150) + seg(7, 1150, 1270) +
+ lane('A', 2, 3, 240, 300, 460, 530, 172) + lane('B', 2, 3, 240, 300, 550, 620, 242) + lane('C', 2, 3, 240, 300, 640, 710, 312) + lane('D', 4, 5, 770, 828, 950, 1000, 172) + lane('E', 4, 5, 770, 828, 1010, 1060, 242) +
+ node(1, 50, '시작', '빈 폴더') + node(1, 142, '0 기반', '통과 조건 확인') + ask(2, 240) + ask(4, 770) + node(6, 1150, '전체 검수', '기준 26개') + ask(7, 1210) + node(7, 1270, '공개', 'GitHub 릴리즈') +
+ `<text data-s="2" class="s" x="240" y="${M - 20}" text-anchor="middle">나눌지 묻기</text><text data-s="3" class="b" x="620" y="${M - 38}" text-anchor="middle">1차 합치기</text><text data-s="3" class="s" x="620" y="${M - 20}" text-anchor="middle">PR마다 묻고 확인</text><text data-s="4" class="s" x="770" y="${M - 20}" text-anchor="middle">나눌지 묻기</text><text data-s="5" class="b" x="1015" y="${M - 38}" text-anchor="middle">2차 합치기</text><text data-s="5" class="s" x="1015" y="${M - 20}" text-anchor="middle">PR마다 묻고 확인</text><text class="s" x="10" y="362">막대 길이는 걸리는 시간이 아닙니다. 합치는 순서는 먼저 끝난 세션부터라 바뀔 수 있습니다.</text>`;
+const S = [
+['전체 보기', '한 번에 총괄 하나와 기능 세션 최대 세 개가 움직입니다', '기반, 리뷰, PR 병합, 검수, 릴리즈', '1차 A·B·C, 2차 D·E', '나누기, PR 병합, 공개를 결정', 'ABC', ''],
+['0 기반', '총괄 혼자 기반을 만듭니다', '저장, 노트별 표시, 공통 동작, 기능별 빈 파일', '아직 없음', '기반 PR을 병합할지, 1차로 나눌지 결정', '', ''],
+['1차 나누기', '세 세션이 동시에 만듭니다', '질문을 받고, 기반을 고쳐야 하면 직접 고침', 'A·B·C가 각자 폴더에서 만들고 시험한 뒤 PR 열기', '기다리기', 'ABC', ''],
+['1차 합치기', '끝난 PR부터 하나씩 병합합니다', 'PR 리뷰, 병합, Sandbox 확인', '남은 세션은 새 master를 받아 다시 확인', 'PR마다 병합할지 결정', 'ABC', 'ABC'],
+['2차 나누기', '목록이 합쳐진 뒤 두 세션이 시작합니다', '질문을 받고, 기반을 고쳐야 하면 직접 고침', 'D·E가 각자 폴더에서 만들고 시험한 뒤 PR 열기', '1차 워크트리를 정리할지 결정', 'DE', ''],
+['2차 합치기', '남은 두 PR을 병합합니다', 'PR 리뷰, 병합, Sandbox 확인', '남은 세션은 새 master를 받아 다시 확인', 'PR마다 병합할지 결정', 'DE', 'DE'],
+['마무리', '완성된 플러그인을 처음부터 확인합니다', '완료 기준 26개를 확인하고 화면 사진과 표로 보고', '끝남', '직접 써 보고 실제 볼트에 넣을지 결정', '', ''],
+['공개 릴리즈', '검수를 통과한 플러그인을 공개합니다', '설명 문서, 개인 정보 확인, 릴리즈, 설치 확인', '없음', '라이선스를 고르고 공개할지 결정', '', '']];
+const fold = c => `<svg viewBox="0 0 20 17" aria-hidden="true"><path d="M1 3a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="${c[0]}" stroke="${c[1]}" stroke-width="1.5"/></svg>`;
+const row = (c, n, t) => `<div class="f">${fold(c)}${n}<span>${t}</span></div>`, plain = ['#efedf2', '#8b8694'];
+function go(i) {
+  const s = S[i];
+  document.querySelectorAll('#g [data-s]').forEach(e => e.classList.toggle('off', i > 0 && +e.dataset.s > i));
+  [...$('st').children].forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+  $('nt').textContent = s[1];
+  $('nd').innerHTML = [['총괄', s[2]], ['세션', s[3]], ['사용자', s[4]]].map(x => `<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('');
+  $('tr').innerHTML = `<b>이때의 폴더${i ? '' : ' (1차로 나눴을 때)'}</b>` + row(['#1d1b22', '#1d1b22'], 'md_stickymemo', 'master, 총괄 세션') + '<div class="sub">' + row(plain, 'docs', '기획서, 계획서') + row(plain, 'src', i === 1 ? '기반과 빈 기능 파일' : '합쳐진 코드') + (s[5] ? row(plain, '.claude/worktrees', '앱이 만드는 작업 폴더') + '<div class="sub">' + [...s[5]].map(k => row([`var(--${k})`, `var(--${k}l)`], k + ' ' + W[k][0], s[6].includes(k) ? '차례로 합침' : '만드는 중')).join('') + '</div>' : '') + '</div>';
+}
+$('st').innerHTML = S.map(s => `<button>${s[0]}</button>`).join('');
+[...$('st').children].forEach((b, i) => b.onclick = () => go(i)); go(0);
+$('wts').innerHTML = Object.keys(W).map(k => `<div class="wt" style="${col(k)}"><b>${k} ${W[k][0]}</b>코드 사본, 브랜치, 시험 볼트</div>`).join('');
+$('who').innerHTML = `<tr><td><span class="tag" style="background:#1d1b22;color:#fff;border-color:#1d1b22">총괄</span></td><td>저장, 노트별 표시, 공통 동작, 버튼 자리</td><td>src/main.ts, src/core, 설정 파일</td><td>SM-01, 36~41</td><td>AT-01, 21~26</td></tr>` + Object.entries(W).map(([k, w]) => `<tr><td><span class="tag" style="${col(k)}">${k} ${w[0]}</span></td><td>${w[1]}</td><td>src/features/${w[2]}</td><td>${w[3]}</td><td>${w[4]}</td></tr>`).join('');
+}
+</script></body></html>
