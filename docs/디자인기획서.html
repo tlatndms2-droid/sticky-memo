@@ -88,7 +88,7 @@ mark{background:var(--y);color:var(--ink);border-radius:4px;padding:1px 7px;font
 <div class="t"><table class="rule"><tr><th>번호</th><th>규칙</th></tr>
 <tr><td>SM-01</td><td>메모는 만든 md에서만 보이고, 한 md에서 여러 개를 동시에 펼쳐 둘 수 있다.</td></tr>
 <tr><td>SM-02</td><td>메모 안에서 굵게, 목록, 체크박스, 노트 링크 같은 마크다운을 쓴다. 체크박스는 메모에서 바로 누르고, 링크를 누르면 그 노트가 열린다.</td></tr>
-<tr><td>SM-03</td><td>색은 흰색, 노랑, 보라, 초록, 분홍, 회색이고 새 메모는 흰색이다.</td></tr>
+<tr><td>SM-03</td><td>색은 흰색, 노랑, 보라, 초록, 분홍, 회색이다. 새 메모는 툴바에서 고른 기본 색으로 만들어지고, 고르기 전에는 흰색이다. 기본 색은 볼트 전체에 적용된다.</td></tr>
 <tr><td>SM-04</td><td>접으면 제목 줄만 남는다. 접힘과 닫힘은 다시 열어도 유지된다.</td></tr></table></div>
 <h3>색상 값</h3>
 <div class="t"><table><tr><th>색</th><th>메모 바탕</th><th>테두리</th><th>강조 선과 아이콘</th><th>제목 글자</th></tr><tbody id="col"></tbody></table></div>
@@ -144,14 +144,16 @@ mark{background:var(--y);color:var(--ink);border-radius:4px;padding:1px 7px;font
 <tr><td>SM-19</td><td>열린 메모를 노트로 끌기</td><td>놓을 수 없다는 안내가 나오고 바뀌는 것은 없다.</td></tr>
 <tr><td>SM-20</td><td>더블클릭</td><td>열린 메모로 이동하고, 목록이 가리면 목록이 비켜난다. 닫힌 메모면 안내만 나온다.</td></tr>
 <tr><td>SM-21</td><td>목록 안에서 끌기</td><td>잡은 메모 하나만 순서가 바뀐다.</td></tr>
-<tr><td>SM-22</td><td>눈 아이콘</td><td>원래 자리에서 열리거나 닫힌다.</td></tr></table></div>
+<tr><td>SM-22</td><td>눈 아이콘</td><td>원래 자리에서 열리거나 닫힌다.</td></tr>
+<tr><td>SM-42</td><td>색 동그라미</td><td>고른 색으로 메모 색이 바뀐다.</td></tr>
+<tr><td>SM-43</td><td>휴지통 아이콘</td><td>휴지통으로 옮기고 잠깐 ‘되돌리기’를 보인다.</td></tr></table></div>
 </section>
 
 <section id="multi"><h2>여러 개 선택</h2>
 <p>‘선택’을 켜야 체크 칸이 나타나고, 끄면 선택도 함께 풀립니다.</p>
 <div class="side"><figure class="ui" data-s="selA" data-c="1345,295,440,650" data-t="세 개를 고른 모습"></figure>
 <div class="r"><ol class="k"><li>전체 선택. 색으로 거른 상태면 그 색만 고릅니다</li><li>체크 칸으로 하나씩 고르기</li><li>고른 메모만 compile md</li></ol>
-<div class="t"><table class="rule"><tr><th>번호</th><th>규칙</th></tr><tr><td>SM-23</td><td>고른 메모의 핀이나 눈 아이콘을 하나만 눌러도 고른 메모 전부에 적용된다.</td></tr><tr><td>SM-24</td><td>고른 메모를 노트로 끌면 모두 지금 화면에 고정되어 열린다. 겹치지 않게 나눠 놓는다.</td></tr><tr><td>SM-25</td><td>핀을 빼면 각자 직전 자리로 돌아간다.</td></tr></table></div></div></div>
+<div class="t"><table class="rule"><tr><th>번호</th><th>규칙</th></tr><tr><td>SM-23</td><td>고른 메모의 색, 핀, 눈, 휴지통 아이콘을 하나만 눌러도 고른 메모 전부에 적용된다.</td></tr><tr><td>SM-24</td><td>고른 메모를 노트로 끌면 모두 지금 화면에 고정되어 열린다. 겹치지 않게 나눠 놓는다.</td></tr><tr><td>SM-25</td><td>핀을 빼면 각자 직전 자리로 돌아간다.</td></tr></table></div></div></div>
 <figure class="ui" data-s="selB" data-c="120,113,1691,919" data-t="세 개를 노트로 끌어 놓은 뒤. 한 화면에 고정되어 열립니다."></figure>
 </section>
 
@@ -203,7 +205,7 @@ mark{background:var(--y);color:var(--ink);border-radius:4px;padding:1px 7px;font
 </section>
 
 <section id="scope"><h2>범위와 환경</h2>
-<div class="cols"><div><h3>이번에 만드는 것</h3><ul class="pl"><li>새 옵시디언 플러그인. 완성되면 GitHub 릴리즈로 공개</li><li>데스크톱의 라이브 프리뷰</li><li>이 문서의 SM-01부터 SM-41까지</li></ul></div>
+<div class="cols"><div><h3>이번에 만드는 것</h3><ul class="pl"><li>새 옵시디언 플러그인. 완성되면 GitHub 릴리즈로 공개</li><li>데스크톱의 라이브 프리뷰</li><li>이 문서의 SM-01부터 SM-43까지</li></ul></div>
 <div><h3>이번에 만들지 않는 것</h3><ul class="pl"><li>모바일</li><li>읽기 모드. 메모가 숨었다가 라이브 프리뷰로 돌아오면 다시 보입니다</li><li>캔버스 안의 md 카드</li><li>옵시디언 커뮤니티 플러그인 등록</li></ul></div></div>
 <h3>꼭 지킬 것</h3><ul class="pl"><li>어떤 기능도 원본 md의 내용을 바꾸지 않습니다. 새 파일은 compile md로만 만듭니다.</li><li>드로잉 플러그인이 없어도 동작합니다.</li><li>지금 열린 노트의 메모만 불러와 노트가 많아도 부담을 줄입니다.</li></ul>
 </section>

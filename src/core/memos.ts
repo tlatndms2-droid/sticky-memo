@@ -1,7 +1,7 @@
 import { Events, Notice, TFile, type App, type EventRef } from "obsidian";
 import { mergeNotes, same } from "./merge";
 import { MemoStorage, UnreadableMemoFile } from "./storage";
-import { emptyNote, isEmptyNote, type Memo, type NoteData, type Point } from "./types";
+import { emptyNote, isEmptyNote, type Memo, type MemoColor, type NoteData, type Point } from "./types";
 
 const SAVE_DELAY = 400;
 const RETRY_DELAY = 5000;
@@ -36,6 +36,8 @@ export class Memos {
 	/** 파일 작업을 한 줄로 세워 이름 바꾸기와 저장이 엇갈리지 않게 한다. */
 	private queue: Promise<unknown> = Promise.resolve();
 	private saveFailed = false;
+	/** 색을 정하지 않고 만든 메모의 색 */
+	newColor: MemoColor = "white";
 
 	constructor(private readonly app: App) {
 		this.storage = new MemoStorage(app);
@@ -90,7 +92,7 @@ export class Memos {
 
 	/** 목록 맨 아래에 새 메모를 넣는다. 만든 메모가 바로 보이도록 전체 숨김을 푼다. */
 	add(path: string, init: NewMemo): Memo {
-		const memo: Memo = { id: crypto.randomUUID(), text: "", color: "white", w: 290, h: 150, closed: false, folded: false, pinned: false, ...init };
+		const memo: Memo = { id: crypto.randomUUID(), text: "", color: this.newColor, w: 290, h: 150, closed: false, folded: false, pinned: false, ...init };
 		this.hidden.delete(path);
 		this.change(path, (data) => data.memos.push(memo));
 		this.events.trigger("add", path);
@@ -100,6 +102,10 @@ export class Memos {
 	/** 글, 색, 위치, 크기, 접힘을 바꾼다. 핀과 닫힘은 아래의 전용 동작을 쓴다. */
 	update(path: string, id: string, patch: Partial<Pick<Memo, "text" | "color" | "x" | "y" | "w" | "h" | "folded">>): void {
 		this.changeMemos(path, [id], (memo) => Object.assign(memo, patch));
+	}
+
+	recolor(path: string, ids: string[], color: MemoColor): void {
+		this.changeMemos(path, ids, (memo) => (memo.color = color));
 	}
 
 	openMemos(path: string, ids: string[]): void {

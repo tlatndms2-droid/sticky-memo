@@ -6,7 +6,7 @@ import type { ListPanel } from "../../core/ui";
 import { reveal } from "./actions";
 import { Row } from "./row";
 
-const WIDTH = 360;
+const WIDTH = 420;
 /** 편집기 가장자리와의 최소 간격 */
 const EDGE = 8;
 /** 처음 열 때 오른쪽의 메모 툴바를 가리지 않는 간격 */
