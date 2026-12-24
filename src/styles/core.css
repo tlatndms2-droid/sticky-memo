@@ -1,0 +1,115 @@
+/* 겹치는 순서: 본문 < 고정 안 한 메모 < 고정한 메모 < 드로잉 툴바(10)와 메모 툴바 < 목록과 창 */
+.sticky-memo-layer {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 0;
+	height: 0;
+}
+
+.sticky-memo-flow {
+	z-index: 210;
+}
+
+.sticky-memo-pins {
+	z-index: 9;
+}
+
+.sticky-memo-panels {
+	z-index: 12;
+}
+
+.sticky-memo-toolbar {
+	position: absolute;
+	right: 14px;
+	z-index: 11;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.sticky-memo-toolbar .sticky-memo-tool {
+	width: 34px;
+	height: 34px;
+	padding: 7px;
+	background: var(--background-primary);
+	box-shadow: var(--shadow-s);
+}
+
+.sticky-memo-toolbar .sticky-memo-tool[aria-pressed="true"] {
+	color: var(--interactive-accent);
+}
+
+.sticky-memo-card {
+	position: absolute;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border: 1px solid #dadada;
+	border-radius: 10px;
+	background: #ffffff;
+	color: #333333;
+	box-shadow: 0 1px 2px rgb(0 0 0 / 6%), 0 5px 14px rgb(0 0 0 / 8%);
+	font-family: var(--font-text);
+	font-size: 15px;
+	line-height: 1.5;
+}
+
+.sticky-memo-header {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 6px;
+	height: 34px;
+	padding: 0 6px 0 12px;
+	cursor: grab;
+	touch-action: none;
+	user-select: none;
+}
+
+.sticky-memo-header:active {
+	cursor: grabbing;
+}
+
+.sticky-memo-title {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	font-weight: 600;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.sticky-memo-actions {
+	display: flex;
+	flex: none;
+}
+
+.sticky-memo-card .sticky-memo-button {
+	width: 24px;
+	height: 24px;
+	padding: 4px;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+	color: inherit;
+}
+
+.sticky-memo-card .sticky-memo-button:hover {
+	background: rgb(0 0 0 / 7%);
+}
+
+.sticky-memo-body {
+	flex: 1;
+	min-height: 0;
+	overflow: auto;
+	padding: 2px 12px 10px;
+	white-space: pre-wrap;
+}
+
+.sticky-memo-footer:empty,
+.sticky-memo-card.is-folded .sticky-memo-body,
+.sticky-memo-card.is-folded .sticky-memo-footer {
+	display: none;
+}
