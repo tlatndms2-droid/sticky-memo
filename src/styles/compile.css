@@ -269,6 +269,8 @@
 
 .sticky-memo-compile-section {
 	position: relative;
+	/* 빈 메모도 빼기 버튼만큼은 자리를 차지하게 한다. */
+	min-height: 28px;
 	cursor: grab;
 	user-select: none;
 }
@@ -293,7 +295,7 @@
 
 .sticky-memo-compile .sticky-memo-compile-section > .sticky-memo-compile-grip {
 	position: absolute;
-	top: 6px;
+	top: 4px;
 	left: -21px;
 	color: var(--text-muted);
 }

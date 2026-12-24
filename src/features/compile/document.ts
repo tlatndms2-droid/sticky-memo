@@ -7,6 +7,7 @@ export type Mode = "one" | "each";
 export interface Draft {
 	/** 확장자를 뺀 이름. 같은 이름이 있으면 뒤에 번호가 붙는다. */
 	name: string;
+	/** title은 화면의 버튼 이름에만 쓰고 md에는 넣지 않는다. */
 	sections: { id: string; title: string; text: string }[];
 }
 
@@ -15,20 +16,21 @@ const NAME_BYTES = 200;
 /** 윈도우가 장치 이름으로 쓰는 말. 확장자를 붙여도 파일을 만들 수 없다. */
 const RESERVED = /^(con|prn|aux|nul|com\d|lpt\d)(\.|$)/i;
 
-/** order는 이 창에서 정한 순서다. 번호는 여기서의 자리이므로 뺀 메모의 번호는 비게 된다. */
+/** order는 이 창에서 정한 순서다. */
 export function draftFiles(noteName: string, order: readonly Memo[], included: ReadonlySet<string>, mode: Mode): Draft[] {
 	const picked = order.filter((memo) => included.has(memo.id));
 	if (!picked.length) return [];
-	const section = (memo: Memo, heading: string) => ({ id: memo.id, title: memoTitle(memo), text: [heading, bodyOf(memo)].filter(Boolean).join("\n\n") });
-	if (mode === "each") return picked.map((memo) => ({ name: safeName(memoTitle(memo)), sections: [section(memo, `# ${memoTitle(memo)}`)] }));
+	const section = (memo: Memo) => ({ id: memo.id, title: memoTitle(memo), text: textOf(memo) });
+	if (mode === "each") return picked.map((memo) => ({ name: safeName(memoTitle(memo)), sections: [section(memo)] }));
 	const { color } = picked[0]!;
 	const colorName = picked.length > 1 && picked.every((memo) => memo.color === color) ? `${COLORS[color].name} ` : "";
-	return [{ name: `${shorten(noteName)} - ${colorName}메모`, sections: picked.map((memo) => section(memo, `## ${order.indexOf(memo) + 1}. ${memoTitle(memo)}`)) }];
+	return [{ name: `${shorten(noteName)} - ${colorName}메모`, sections: picked.map(section) }];
 }
 
-/** 나누는 줄 앞에 빈 줄이 없으면 윗줄이 제목으로 바뀐다. */
+/** 빈 메모는 넣지 않아 나누는 줄만 겹치지 않게 한다. 나누는 줄 앞에 빈 줄이 없으면 윗줄이 제목으로 바뀐다. */
 export function fileText(head: string, sections: Draft["sections"]): string {
-	return `${head}\n\n${sections.map(({ text }) => text).join("\n\n---\n\n")}\n`;
+	const texts = sections.map(({ text }) => text).filter(Boolean);
+	return `${[head, texts.join("\n\n---\n\n")].filter(Boolean).join("\n\n")}\n`;
 }
 
 /** 이미 있는 이름이면 뒤에 번호를 붙인다. */
@@ -61,12 +63,9 @@ function shorten(name: string): string {
 	return short;
 }
 
-/** 제목 아래에 넣을 글. 첫 줄은 제목에 그대로 담겼을 때만 빼서 체크박스나 링크, 줄인 글이 사라지지 않게 한다. */
-function bodyOf(memo: Memo): string {
-	const text = memoBody(memo);
-	const [first = "", ...rest] = text.split("\n");
-	const inTitle = first.replace(/^#{1,6} /, "").trim() === memoTitle(memo);
-	return closeFence((inTitle ? rest.join("\n") : text).replace(/^(?:[^\S\n]*\n)+/, "").trimEnd());
+/** md에 넣을 글. 첫 줄의 들여쓰기는 목록의 단계일 수 있어 남긴다. */
+function textOf(memo: Memo): string {
+	return closeFence(memoBody(memo).replace(/^(?:[^\S\n]*\n)+/, "").trimEnd());
 }
 
 /** 닫지 않은 코드 블록이 있으면 닫는다. 그대로 두면 뒤에 오는 메모까지 코드가 된다. */
