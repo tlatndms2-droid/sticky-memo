@@ -1,0 +1,17 @@
+{
+	"name": "sticky-memo",
+	"version": "0.1.0",
+	"private": true,
+	"description": "옵시디언 플러그인: 노트마다 붙이는 스티키 메모",
+	"type": "module",
+	"scripts": {
+		"dev": "node esbuild.config.mjs",
+		"build": "tsc --noEmit && node esbuild.config.mjs production",
+		"test": "node --test tests/*.test.ts"
+	},
+	"devDependencies": {
+		"esbuild": "^0.28.2",
+		"obsidian": "^1.16.0",
+		"typescript": "^7.0.2"
+	}
+}
