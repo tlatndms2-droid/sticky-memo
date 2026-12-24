@@ -1,7 +1,7 @@
 {
 	"id": "sticky-memo",
 	"name": "스티키 메모",
-	"version": "1.1.0",
+	"version": "1.1.1",
 	"minAppVersion": "1.5.7",
 	"description": "노트마다 스티키 메모를 붙입니다. 원본 md는 바꾸지 않습니다.",
 	"author": "tlatndms2-droid",
