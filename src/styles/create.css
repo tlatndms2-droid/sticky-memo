@@ -1,1 +1,58 @@
-/* features/create */
+/* features/create, features/source */
+.sticky-memo-footer .sticky-memo-source {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	width: fit-content;
+	height: auto;
+	margin: 0 0 6px 7px;
+	padding: 2px 8px 2px 5px;
+	border: 0;
+	border-radius: 5px;
+	background: transparent;
+	box-shadow: none;
+	color: inherit;
+	font-size: 13px;
+	font-weight: inherit;
+	line-height: 1.5;
+}
+
+.sticky-memo-footer .sticky-memo-source:hover {
+	background: rgb(0 0 0 / 8%);
+}
+
+.sticky-memo-footer .sticky-memo-source.is-lost {
+	color: #6f6f6f;
+}
+
+.sticky-memo-source-icon {
+	display: flex;
+}
+
+.sticky-memo-source-icon svg {
+	width: 14px;
+	height: 14px;
+}
+
+.sticky-memo-source-mark {
+	border-radius: 3px;
+	background: #ffe27a;
+	/* 굵은 글씨에서 조각이 나뉘므로, 옆 글자를 덮지 않게 위아래로만 넓힌다. */
+	box-shadow: 0 -2px #ffe27a, 0 2px #ffe27a;
+	box-decoration-break: clone;
+}
+
+.sticky-memo-source-block {
+	border-radius: 3px;
+	outline: 3px solid #ffe27a;
+}
+
+/* 어두운 화면의 밝은 글자는 노란 바탕에서 읽히지 않는다. */
+.theme-dark .sticky-memo-source-mark,
+.theme-dark .sticky-memo-source-mark * {
+	color: #333333;
+}
+
+.sticky-memo-card.is-over-source {
+	opacity: 0.15;
+}
