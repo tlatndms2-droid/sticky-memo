@@ -21,7 +21,9 @@ export class Card implements CardContext {
 		this.el = parent.createDiv({ cls: "sticky-memo-card", attr: { role: "group" } });
 		this.headerEl = this.el.createDiv({ cls: "sticky-memo-header" });
 		this.numberEl = this.headerEl.createSpan({ cls: "sticky-memo-number" });
-		this.titleEl = this.headerEl.createSpan({ cls: "sticky-memo-title" });
+		this.titleEl = this.headerEl.createSpan({ cls: "sticky-memo-title", attr: { id: `sticky-memo-title-${id}` } });
+		// aria-label을 쓰면 옵시디언이 말풍선을 띄워 본문을 가린다.
+		this.el.setAttribute("aria-labelledby", this.titleEl.id);
 		this.actionsEl = this.headerEl.createDiv({ cls: "sticky-memo-actions" });
 		const close = this.actionsEl.createEl("button", { cls: "sticky-memo-button", attr: { "aria-label": "닫기" } });
 		setIcon(close, "x");
@@ -50,7 +52,6 @@ export class Card implements CardContext {
 		const memo = this.memo;
 		this.numberEl.setText(`${number}.`);
 		this.titleEl.setText(memoTitle(memo));
-		this.el.setAttribute("aria-label", `스티키 메모: ${memoTitle(memo)}`);
 		this.el.dataset.color = memo.color;
 		this.el.toggleClass("is-folded", memo.folded);
 		this.el.toggleClass("is-pinned", memo.pinned);
