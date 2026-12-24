@@ -1,12 +1,11 @@
 import { addIcon, Notice, type Editor } from "obsidian";
 import type { NewMemo } from "../../core/memos";
 import type { NoteSurface } from "../../core/surface";
-import { memoTitle, type Memo } from "../../core/types";
+import type { Memo } from "../../core/types";
 import type StickyMemoPlugin from "../../main";
 import { centerSpot } from "./spot";
 
 const ADD_ICON = "sticky-memo-add";
-const TITLE_LENGTH = 18;
 const BLANK_SIZE = { w: 290, h: 150 };
 const SELECTION_SIZE = { w: 300, h: 170 };
 
@@ -55,7 +54,7 @@ function addFromSelection(surface: NoteSurface): void {
 		return;
 	}
 	const text = source.text.replace(/\n+/g, "\n");
-	if (!addAtCenter(surface, { ...SELECTION_SIZE, text: `${shortTitle(text)}\n${text}`, source })) return;
+	if (!addAtCenter(surface, { ...SELECTION_SIZE, text, source })) return;
 	editor.setCursor(editor.getCursor("to"));
 	new Notice("선택한 글로 메모를 만들었습니다.");
 }
@@ -73,9 +72,4 @@ function readSelection(editor: Editor): Memo["source"] | null {
 	const selected = editor.getSelection();
 	const text = selected.trim();
 	return text ? { text, at: editor.posToOffset(editor.getCursor("from")) + selected.indexOf(text) } : null;
-}
-
-function shortTitle(text: string): string {
-	const title = memoTitle({ text } as Memo);
-	return title.length > TITLE_LENGTH ? `${title.slice(0, TITLE_LENGTH)}…` : title;
 }

@@ -1,6 +1,6 @@
-import { setIcon } from "obsidian";
+import { Notice, setIcon } from "obsidian";
 import type { NoteSurface } from "./surface";
-import { memoTitle, type Memo, type Point } from "./types";
+import { memoBody, memoTitle, type Memo, type Point } from "./types";
 import type { CardContext, CardPart } from "./ui";
 
 /** 끌었다고 볼 최소 거리. 제목 줄을 눌렀을 때 메모가 흔들리지 않게 한다. */
@@ -27,7 +27,10 @@ export class Card implements CardContext {
 		this.actionsEl = this.headerEl.createDiv({ cls: "sticky-memo-actions" });
 		const close = this.actionsEl.createEl("button", { cls: "sticky-memo-button", attr: { "aria-label": "닫기" } });
 		setIcon(close, "x");
-		close.addEventListener("click", () => this.memos.closeMemos(this.path, [this.id]));
+		close.addEventListener("click", () => {
+			this.memos.closeMemos(this.path, [this.id]);
+			new Notice("메모를 닫았습니다. 툴바의 목록에서 다시 열 수 있습니다.");
+		});
 		this.bodyEl = this.el.createDiv({ cls: "sticky-memo-body" });
 		this.footerEl = this.el.createDiv({ cls: "sticky-memo-footer" });
 		this.headerEl.addEventListener("pointerdown", (event) => this.startDrag(event));
@@ -55,7 +58,7 @@ export class Card implements CardContext {
 		this.el.dataset.color = memo.color;
 		this.el.toggleClass("is-folded", memo.folded);
 		this.el.toggleClass("is-pinned", memo.pinned);
-		if (!this.surface.slots.bodyTaken) this.bodyEl.setText(memo.text.split("\n").slice(1).join("\n"));
+		if (!this.surface.slots.bodyTaken) this.bodyEl.setText(memoBody(memo));
 		this.parts.forEach((part) => part.update());
 		if (!this.dragging) this.place(memo);
 	}

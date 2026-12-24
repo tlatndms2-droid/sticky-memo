@@ -180,7 +180,7 @@ export class ListWindow implements ListPanel {
 		this.el.remove();
 	}
 
-	private setFilter(color: MemoColor | null): void {
+	setFilter(color: MemoColor | null): void {
 		this.color = color;
 		this.render();
 	}

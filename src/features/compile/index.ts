@@ -1,10 +1,14 @@
 import { Notice } from "obsidian";
 import type { NoteSurface } from "../../core/surface";
+import type { ListPanel } from "../../core/ui";
 import type StickyMemoPlugin from "../../main";
 import type { Mode } from "./document";
 import { CompileWindow } from "./window";
 
 const ICON = "file-text";
+
+/** 고른 메모가 있으면 그 메모, 없으면 목록에 보이는 메모 */
+const idsFrom = ({ selectedIds, visibleIds }: ListPanel) => (selectedIds.length ? selectedIds : visibleIds);
 
 // D compile md: 고르기, 미리보기, 순서, 새 md 만들기
 export function registerCompile(plugin: StickyMemoPlugin): void {
@@ -33,7 +37,7 @@ export function registerCompile(plugin: StickyMemoPlugin): void {
 		order: 10,
 		icon: ICON,
 		label: ({ selectedIds }) => (selectedIds.length ? `선택한 ${selectedIds.length}개 compile md` : "compile md"),
-		onClick: ({ surface, selectedIds, visibleIds }) => open(surface, selectedIds.length ? selectedIds : visibleIds, "one"),
+		onClick: (list) => open(list.surface, idsFrom(list), "one"),
 	});
 	plugin.slots.cardMenu.push((menu, card) =>
 		menu.addItem((item) => item.setTitle("이 메모만 compile md").setIcon(ICON).onClick(() => open(card.surface, [card.id], "each"))),
@@ -43,7 +47,11 @@ export function registerCompile(plugin: StickyMemoPlugin): void {
 		name: "compile md",
 		checkCallback: (checking) => {
 			const surface = plugin.surfaces.active;
-			if (surface && !checking) open(surface, (surface.memos.get(surface.path)?.memos ?? []).map((memo) => memo.id), "one");
+			if (surface && !checking) {
+				const list = plugin.slots.listPanel(surface);
+				const all = (surface.memos.get(surface.path)?.memos ?? []).map((memo) => memo.id);
+				open(surface, list ? idsFrom(list) : all, "one");
+			}
 			return surface !== null;
 		},
 	});

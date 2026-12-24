@@ -7,7 +7,7 @@ export interface Point {
 
 export interface Memo {
 	id: string;
-	/** 마크다운 글. 첫 줄이 제목이다. */
+	/** 마크다운 글. 첫 줄을 제목으로도 쓴다. */
 	text: string;
 	color: MemoColor;
 	/** 고정하지 않은 메모는 노트 맨 위에서, 고정한 메모는 보이는 화면 맨 위에서 잰 위치다. */
@@ -44,8 +44,21 @@ export const emptyNote = (path: string): NoteData => ({ version: 1, path, memos:
 
 export const isEmptyNote = (data: NoteData): boolean => data.memos.length === 0 && data.trash.length === 0;
 
-/** 첫 줄에서 마크다운 기호를 뺀 제목 */
-export function memoTitle(memo: Memo): string {
-	const first = memo.text.split("\n")[0] ?? "";
-	return first.replace(/^(#{1,6} |[-*] (\[.\] )?)/, "").replace(/\*\*|\[\[|\]\]/g, "").trim() || "새 메모";
+const TITLE_LENGTH = 40;
+
+/** 첫 줄에서 마크다운 기호를 빼고 길면 줄인 제목 */
+export function memoTitle({ text }: Pick<Memo, "text">): string {
+	const first = text.split("\n")[0] ?? "";
+	const title = first.replace(/^(#{1,6} |[-*] (\[.\] )?)/, "").replace(/\*\*|\[\[|\]\]/g, "").trim();
+	return title.length > TITLE_LENGTH ? `${title.slice(0, TITLE_LENGTH)}…` : title || "새 메모";
+}
+
+/** 본문에 보일 글. 쓴 글이 사라져 보이지 않게 제목이 된 첫 줄도 넣는다. */
+export function memoBody({ text, source }: Pick<Memo, "text" | "source">): string {
+	const [first = "", second, ...rest] = text.split("\n");
+	if (!source || !first || second === undefined) return text;
+	// 1.0.0은 드래그로 만든 메모의 맨 위에 줄인 제목을 한 줄 더 넣었다. 그 줄까지 보이면 같은 글이 두 번 나온다.
+	const title = memoTitle({ text: second });
+	const added = first.endsWith("…") ? title.startsWith(first.slice(0, -1)) : first === title && !source.text.replace(/\n+/g, "\n").startsWith(`${first}\n${second}`);
+	return added ? [second, ...rest].join("\n") : text;
 }
