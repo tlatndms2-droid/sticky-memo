@@ -1,1 +1,261 @@
 /* features/card */
+/* 메모 바탕은 테마와 상관없이 밝으므로 어두운 테마에서도 글자와 표시 색을 밝은 바탕용으로 고정한다. */
+.sticky-memo-card {
+	--text-normal: #222222;
+	--text-muted: #5c5c5c;
+	--text-faint: #767676;
+	--bold-color: inherit;
+	--italic-color: inherit;
+	--link-color: #7a4be8;
+	--link-color-hover: #5b31c0;
+	--link-unresolved-color: #7a4be8;
+	--link-external-color: #7a4be8;
+	--link-external-color-hover: #5b31c0;
+	--checkbox-color: #8a5cf5;
+	--checkbox-color-hover: #7a4be8;
+	--checkbox-marker-color: #ffffff;
+	--checkbox-border-color: #767676;
+	--checkbox-border-color-hover: #5c5c5c;
+	--checklist-done-color: #6f6f6f;
+	--list-marker-color: #767676;
+	--background-modifier-border: rgb(0 0 0 / 16%);
+	--background-modifier-hover: rgb(0 0 0 / 7%);
+	--code-background: rgb(0 0 0 / 6%);
+	--code-normal: #333333;
+	--code-comment: #6a6a6a;
+	--code-punctuation: #5c5c5c;
+	--code-function: #8a5a00;
+	--code-important: #a84a00;
+	--code-keyword: #b0206a;
+	--code-operator: #b3261e;
+	--code-property: #006a80;
+	--code-string: #1f7a35;
+	--code-tag: #b3261e;
+	--code-value: #6a3fd0;
+	--blockquote-border-color: var(--sm-accent);
+	--blockquote-color: inherit;
+	--hr-color: rgb(0 0 0 / 16%);
+	--table-border-color: rgb(0 0 0 / 20%);
+	--table-header-border-color: rgb(0 0 0 / 20%);
+	--table-header-color: #222222;
+	--table-text-color: #222222;
+	--table-header-background: transparent;
+	--tag-color: var(--sm-text);
+	--tag-background: rgb(0 0 0 / 7%);
+	--tag-border-color: transparent;
+	--text-highlight-bg: rgb(255 208 0 / 45%);
+	--h1-color: inherit;
+	--h2-color: inherit;
+	--h3-color: inherit;
+	--h4-color: inherit;
+	--h5-color: inherit;
+	--h6-color: inherit;
+	--h1-size: 1.3em;
+	--h2-size: 1.2em;
+	--h3-size: 1.1em;
+	--h4-size: 1em;
+	--h5-size: 1em;
+	--h6-size: 1em;
+	--p-spacing: 0.4em;
+	color-scheme: light;
+	/* 가장자리에 걸친 크기 조절 손잡이가 잘리지 않게 한다. */
+	overflow: visible;
+	border-color: var(--sm-border);
+	background: var(--sm-body);
+	color: #222222;
+	line-height: 1.65;
+}
+
+.sticky-memo-header {
+	color: var(--sm-text);
+	font-size: 14px;
+}
+
+.sticky-memo-number {
+	flex: none;
+	font-weight: 600;
+}
+
+.sticky-memo-actions {
+	gap: 1px;
+}
+
+.sticky-memo-card .sticky-memo-button {
+	flex: none;
+	width: 25px;
+	height: 25px;
+	padding: 5px;
+	border-radius: 5px;
+}
+
+.sticky-memo-card .sticky-memo-button svg {
+	width: 15px;
+	height: 15px;
+}
+
+.sticky-memo-dot {
+	flex: none;
+	width: 13px;
+	height: 13px;
+	border: 1.5px solid var(--sm-accent);
+	border-radius: 50%;
+	background: var(--sm-header);
+}
+
+.sticky-memo-card.is-pinned .sticky-memo-button[aria-label="핀 해제"] {
+	color: var(--sm-accent);
+}
+
+.sticky-memo-card.is-pinned .sticky-memo-button[aria-label="핀 해제"] svg {
+	fill: currentColor;
+}
+
+.sticky-memo-body {
+	padding: 2px 12px 12px;
+	overflow-wrap: anywhere;
+	white-space: normal;
+	user-select: text;
+	cursor: text;
+}
+
+.sticky-memo-body > div > :first-child {
+	margin-top: 0;
+}
+
+.sticky-memo-body > div > :last-child {
+	margin-bottom: 0;
+}
+
+.sticky-memo-body ul,
+.sticky-memo-body ol {
+	margin-block: 0;
+	padding-inline-start: 1.5em;
+}
+
+/* 체크박스를 제목 글자와 같은 왼쪽 선에 맞춘다. */
+.sticky-memo-body > div > ul.contains-task-list {
+	padding-inline-start: 0;
+}
+
+.sticky-memo-footer {
+	color: var(--sm-text);
+}
+
+.sticky-memo-placeholder {
+	color: var(--text-faint);
+}
+
+.sticky-memo-card textarea.sticky-memo-input,
+.sticky-memo-card textarea.sticky-memo-input:hover,
+.sticky-memo-card textarea.sticky-memo-input:focus {
+	flex: 1;
+	width: 100%;
+	min-height: 0;
+	padding: 2px 12px 12px;
+	border: 0;
+	border-radius: 0;
+	outline: 0;
+	background: transparent;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+	resize: none;
+}
+
+.sticky-memo-card.is-folded .sticky-memo-input {
+	display: none;
+}
+
+.sticky-memo-resize {
+	position: absolute;
+	z-index: 2;
+	touch-action: none;
+}
+
+.sticky-memo-resize[data-dir="n"],
+.sticky-memo-resize[data-dir="s"] {
+	right: 8px;
+	left: 8px;
+	height: 7px;
+	cursor: ns-resize;
+}
+
+.sticky-memo-resize[data-dir="e"],
+.sticky-memo-resize[data-dir="w"] {
+	top: 8px;
+	bottom: 8px;
+	width: 7px;
+	cursor: ew-resize;
+}
+
+.sticky-memo-resize[data-dir*="n"] {
+	top: -3px;
+}
+
+.sticky-memo-resize[data-dir*="s"] {
+	bottom: -3px;
+}
+
+.sticky-memo-resize[data-dir*="e"] {
+	right: -3px;
+}
+
+.sticky-memo-resize[data-dir*="w"] {
+	left: -3px;
+}
+
+.sticky-memo-resize[data-dir="nw"],
+.sticky-memo-resize[data-dir="se"] {
+	width: 13px;
+	height: 13px;
+	cursor: nwse-resize;
+}
+
+.sticky-memo-resize[data-dir="ne"],
+.sticky-memo-resize[data-dir="sw"] {
+	width: 13px;
+	height: 13px;
+	cursor: nesw-resize;
+}
+
+.sticky-memo-resize[data-dir="se"]::after {
+	position: absolute;
+	right: 6px;
+	bottom: 6px;
+	width: 7px;
+	height: 7px;
+	border-right: 1.5px solid var(--sm-accent);
+	border-bottom: 1.5px solid var(--sm-accent);
+	opacity: 0.55;
+	content: "";
+}
+
+.sticky-memo-card.is-folded .sticky-memo-resize:not([data-dir="e"], [data-dir="w"]) {
+	display: none;
+}
+
+.sticky-memo-palette {
+	position: absolute;
+	display: flex;
+	gap: 7px;
+	padding: 12px 14px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 8px;
+	background: var(--background-primary);
+	box-shadow: var(--shadow-s);
+}
+
+.sticky-memo-palette .sticky-memo-swatch {
+	flex: none;
+	width: 20px;
+	height: 20px;
+	padding: 0;
+	border: 1px solid rgb(0 0 0 / 18%);
+	border-radius: 50%;
+	box-shadow: none;
+}
+
+.sticky-memo-palette .sticky-memo-swatch[aria-pressed="true"] {
+	outline: 2px solid var(--interactive-accent);
+	outline-offset: 1px;
+}
