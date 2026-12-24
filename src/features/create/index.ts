@@ -3,6 +3,7 @@ import type { NewMemo } from "../../core/memos";
 import type { NoteSurface } from "../../core/surface";
 import type { Memo } from "../../core/types";
 import type StickyMemoPlugin from "../../main";
+import { registerNewColor } from "./color";
 import { centerSpot } from "./spot";
 
 const ADD_ICON = "sticky-memo-add";
@@ -14,6 +15,7 @@ export function registerCreate(plugin: StickyMemoPlugin): void {
 	// addIcon은 100칸 기준이라 24칸으로 그린 시안의 아이콘을 키워 넣는다.
 	addIcon(ADD_ICON, '<g transform="scale(4.1667)" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8Z"/><path d="M15 3v4a2 2 0 0 0 2 2h4M9 14h6M12 11v6"/></g>');
 	plugin.slots.toolbar.push({ order: 20, icon: () => ADD_ICON, label: "메모 추가", onClick: addBlank });
+	registerNewColor(plugin);
 	plugin.addCommand({ id: "add-from-selection", name: "선택한 글로 메모 만들기", checkCallback: onActiveNote(plugin, addFromSelection) });
 	plugin.addCommand({ id: "add-memo", name: "메모 추가", checkCallback: onActiveNote(plugin, addBlank) });
 	plugin.registerEvent(

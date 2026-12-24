@@ -34,7 +34,8 @@ export interface ToolbarButton {
 	icon(surface: NoteSurface): IconName;
 	label: string;
 	isActive?(surface: NoteSurface): boolean;
-	onClick(surface: NoteSurface): void;
+	/** button은 누른 버튼이다. 그 옆에 무엇을 띄울 때 쓴다. */
+	onClick(surface: NoteSurface, button: HTMLElement): void;
 }
 
 /** 메모 목록 창이 목록 아래 버튼에 넘겨주는 것 */
@@ -64,6 +65,8 @@ export class UiSlots {
 	readonly listFooter: ListFooterButton[] = [];
 	/** 이 화면의 메모 목록. 아직 연 적이 없으면 null이다. */
 	listPanel: (surface: NoteSurface) => ListPanel | null = () => null;
+	/** 메모를 휴지통으로 옮기고 되돌리기를 보인다. 휴지통 기능이 채운다. */
+	trash: (path: string, ids: string[]) => void = () => undefined;
 	/** 카드 내용을 그리는 기능이 있으면 true로 바꾼다. 그러면 기본 글 표시를 하지 않는다. */
 	bodyTaken = false;
 }

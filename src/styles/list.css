@@ -79,6 +79,15 @@
 	color: var(--interactive-accent);
 }
 
+.sticky-memo-list-dot {
+	box-sizing: border-box;
+	width: 14px;
+	height: 14px;
+	border: 1.5px solid var(--memo-accent);
+	border-radius: 50%;
+	background: var(--memo-header);
+}
+
 .sticky-memo-list .svg-icon {
 	width: 16px;
 	height: 16px;

@@ -28,8 +28,9 @@ export function registerTrash(plugin: StickyMemoPlugin): void {
 		new Set(livePanels().map((panel) => panel.surface.path)).forEach((path) => memos.setHidden(path, memos.isHidden(path)));
 	});
 
+	slots.trash = (path, ids) => undo.trash(path, ids);
 	slots.cardMenu.push((menu, card) => {
-		menu.addItem((item) => item.setIcon("trash-2").setTitle("삭제").onClick(() => undo.trash(card.path, card.id)));
+		menu.addItem((item) => item.setIcon("trash-2").setTitle("삭제").onClick(() => undo.trash(card.path, [card.id])));
 	});
 	slots.listFooter.push({
 		order: 20,

@@ -29,6 +29,11 @@ export class Surfaces {
 		return (view && this.byView.get(view)) ?? null;
 	}
 
+	/** 메모가 아닌 설정이 바뀌었을 때 열린 화면을 모두 다시 그린다. */
+	render(): void {
+		this.byView.forEach((surface) => surface.render());
+	}
+
 	start(plugin: Plugin): void {
 		const { workspace, vault } = this.app;
 		plugin.registerEvent(this.memos.onChange((path) => this.byView.forEach((surface) => surface.path === path && surface.render())));

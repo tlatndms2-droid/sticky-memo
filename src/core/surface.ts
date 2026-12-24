@@ -127,7 +127,10 @@ export class NoteSurface {
 		const buttons = [...this.slots.toolbar].sort((a, b) => a.order - b.order);
 		if (this.toolbarEl.childElementCount !== buttons.length) {
 			this.toolbarEl.empty();
-			buttons.forEach((button) => this.toolbarEl.createEl("button", { cls: "sticky-memo-tool", attr: { "aria-label": button.label } }).addEventListener("click", () => button.onClick(this)));
+			buttons.forEach((button) => {
+				const el = this.toolbarEl.createEl("button", { cls: "sticky-memo-tool", attr: { "aria-label": button.label } });
+				el.addEventListener("click", () => button.onClick(this, el));
+			});
 		}
 		buttons.forEach((button, index) => {
 			const el = this.toolbarEl.children[index] as HTMLElement;

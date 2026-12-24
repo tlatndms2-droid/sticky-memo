@@ -1,7 +1,7 @@
 import { Menu, Notice, setIcon } from "obsidian";
 import { COLORS } from "../../core/colors";
+import { closePalette, togglePalette } from "../../core/palette";
 import type { CardContext, CardPart } from "../../core/ui";
-import { openPalette } from "./palette";
 
 /** 제목 줄의 색, 핀, 접기, 더 보기 버튼. 메모 색도 여기서 입힌다. */
 export class HeaderButtons implements CardPart {
@@ -9,7 +9,6 @@ export class HeaderButtons implements CardPart {
 	private readonly pinEl: HTMLElement;
 	private readonly foldEl: HTMLElement;
 	private readonly moreEl: HTMLElement;
-	private closePalette: (() => void) | null = null;
 
 	constructor(private readonly card: CardContext) {
 		const closeEl = card.actionsEl.firstChild;
@@ -19,7 +18,7 @@ export class HeaderButtons implements CardPart {
 			card.actionsEl.insertBefore(button, closeEl);
 			return button;
 		};
-		this.colorEl = add("색 바꾸기", () => this.togglePalette());
+		this.colorEl = add("색 바꾸기", () => this.pickColor());
 		this.colorEl.createSpan({ cls: "sticky-memo-dot" });
 		this.pinEl = add("핀 꽂기", () => this.togglePin());
 		setIcon(this.pinEl, "pin");
@@ -42,12 +41,12 @@ export class HeaderButtons implements CardPart {
 	}
 
 	destroy(): void {
-		this.closePalette?.();
+		closePalette(this.colorEl);
 	}
 
-	private togglePalette(): void {
-		if (this.closePalette) this.closePalette();
-		else this.closePalette = openPalette(this.card, this.colorEl, () => (this.closePalette = null));
+	private pickColor(): void {
+		const { card } = this;
+		togglePalette(card.surface, this.colorEl, card.memo.color, (color) => card.memos.recolor(card.path, [card.id], color));
 	}
 
 	private togglePin(): void {

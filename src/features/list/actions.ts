@@ -1,6 +1,7 @@
 import { Notice } from "obsidian";
 import type { NoteSurface } from "../../core/surface";
-import type { Memo, Point } from "../../core/types";
+import { COLORS } from "../../core/colors";
+import type { Memo, MemoColor, Point } from "../../core/types";
 import { arrange, heightOf, type Area } from "./arrange";
 
 /** 메모 툴바가 차지하는 오른쪽 너비 */
@@ -62,6 +63,11 @@ export function openMany(surface: NoteSurface, memos: readonly Memo[], on: boole
 	if (on) surface.memos.openMemos(surface.path, idsOf(memos));
 	else surface.memos.closeMemos(surface.path, idsOf(memos));
 	new Notice(`메모 ${memos.length}개를 ${on ? "열었습니다." : "닫았습니다."}`);
+}
+
+export function recolor(surface: NoteSurface, memos: readonly Memo[], color: MemoColor): void {
+	surface.memos.recolor(surface.path, idsOf(memos), color);
+	new Notice(`메모 ${memos.length}개의 색을 바꿨습니다: ${COLORS[color].name}`);
 }
 
 /** 고른 메모를 모두 지금 화면에 고정해 연다. */
