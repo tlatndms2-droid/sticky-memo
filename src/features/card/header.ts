@@ -26,11 +26,6 @@ export class HeaderButtons implements CardPart {
 		this.foldEl = add("접기", () => this.toggleFold());
 		this.moreEl = add("더 보기", () => this.openMenu());
 		setIcon(this.moreEl, "more-horizontal");
-		const titleEl = card.headerEl.querySelector(".sticky-memo-title");
-		if (titleEl) {
-			titleEl.id = `sticky-memo-title-${crypto.randomUUID()}`;
-			card.el.setAttrs({ "aria-labelledby": titleEl.id, "aria-roledescription": "스티키 메모" });
-		}
 		card.headerEl.addEventListener("dblclick", (event) => {
 			if (!(event.target as HTMLElement).closest("button")) this.toggleFold();
 		});
@@ -40,8 +35,6 @@ export class HeaderButtons implements CardPart {
 		const { memo, el, surface } = this.card;
 		const { body, header, border, accent, text } = COLORS[memo.color];
 		el.setCssProps({ "--sm-body": body, "--sm-header": header, "--sm-border": border, "--sm-accent": accent, "--sm-text": text });
-		// 옵시디언은 aria-label이 있는 것 위에 설명 풍선을 띄워 글을 가린다. 메모 이름은 제목을 가리켜 알린다.
-		el.removeAttribute("aria-label");
 		this.pinEl.setAttribute("aria-label", memo.pinned ? "핀 해제" : "핀 꽂기");
 		this.foldEl.setAttribute("aria-label", memo.folded ? "펼치기" : "접기");
 		setIcon(this.foldEl, memo.folded ? "plus" : "minus");
