@@ -1,7 +1,8 @@
 {
 	"name": "sticky-memo",
-	"version": "0.1.0",
+	"version": "1.0.0",
 	"private": true,
+	"license": "MIT",
 	"description": "옵시디언 플러그인: 노트마다 붙이는 스티키 메모",
 	"type": "module",
 	"scripts": {
