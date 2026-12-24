@@ -137,6 +137,10 @@
 	padding-inline-start: 0;
 }
 
+.sticky-memo-footer {
+	color: var(--sm-text);
+}
+
 .sticky-memo-placeholder {
 	color: var(--text-faint);
 }
