@@ -1,1 +1,224 @@
 /* features/trash */
+.sticky-memo-trash {
+	padding: 4px 12px 12px;
+}
+
+.sticky-memo-trash > h5 {
+	display: flex;
+	align-items: center;
+	margin: 12px 0 6px;
+	color: var(--text-muted);
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.sticky-memo-trash > h5 span {
+	flex: 1;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.sticky-memo-trash-hint {
+	margin: 0 0 6px;
+	color: var(--text-muted);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.sticky-memo-list .sticky-memo-trash-button {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 3px 10px;
+	border: 1px solid var(--background-modifier-border-hover);
+	border-radius: 6px;
+	background: var(--background-primary);
+	font-size: 13px;
+	font-weight: 400;
+	line-height: 1.4;
+	cursor: pointer;
+}
+
+.sticky-memo-list .sticky-memo-trash-button:hover {
+	background: var(--background-modifier-hover);
+}
+
+.sticky-memo-trash-button > span {
+	display: flex;
+}
+
+/* 바탕이 메모 색이라 어두운 테마에서도 밝다. 메모 카드처럼 글자와 표시 색을 밝은 바탕용으로 고정한다. */
+.sticky-memo-trash-item {
+	--text-normal: #222222;
+	--text-muted: #5c5c5c;
+	--text-faint: #767676;
+	--bold-color: inherit;
+	--italic-color: inherit;
+	--link-color: #7a4be8;
+	--link-color-hover: #5b31c0;
+	--link-unresolved-color: #7a4be8;
+	--link-external-color: #7a4be8;
+	--link-external-color-hover: #5b31c0;
+	--checkbox-color: #8a5cf5;
+	--checkbox-color-hover: #7a4be8;
+	--checkbox-marker-color: #ffffff;
+	--checkbox-border-color: #767676;
+	--checkbox-border-color-hover: #5c5c5c;
+	--checklist-done-color: #6f6f6f;
+	--list-marker-color: #767676;
+	--background-modifier-border: rgb(0 0 0 / 16%);
+	--background-modifier-hover: rgb(0 0 0 / 7%);
+	--code-background: rgb(0 0 0 / 6%);
+	--code-normal: #333333;
+	--code-comment: #6a6a6a;
+	--code-punctuation: #5c5c5c;
+	--code-function: #8a5a00;
+	--code-important: #a84a00;
+	--code-keyword: #b0206a;
+	--code-operator: #b3261e;
+	--code-property: #006a80;
+	--code-string: #1f7a35;
+	--code-tag: #b3261e;
+	--code-value: #6a3fd0;
+	--blockquote-border-color: var(--memo-accent);
+	--blockquote-color: inherit;
+	--hr-color: rgb(0 0 0 / 16%);
+	--table-border-color: rgb(0 0 0 / 20%);
+	--table-header-border-color: rgb(0 0 0 / 20%);
+	--table-header-color: #222222;
+	--table-text-color: #222222;
+	--table-header-background: transparent;
+	--tag-color: #333333;
+	--tag-background: rgb(0 0 0 / 7%);
+	--tag-border-color: transparent;
+	--text-highlight-bg: rgb(255 208 0 / 45%);
+	--h1-color: inherit;
+	--h2-color: inherit;
+	--h3-color: inherit;
+	--h4-color: inherit;
+	--h5-color: inherit;
+	--h6-color: inherit;
+	--h1-size: 1.3em;
+	--h2-size: 1.2em;
+	--h3-size: 1.1em;
+	--h4-size: 1em;
+	--h5-size: 1em;
+	--h6-size: 1em;
+	--p-spacing: 0.4em;
+	color-scheme: light;
+	margin-bottom: 5px;
+	padding: 7px 9px;
+	border-left: 5px solid var(--memo-accent);
+	border-radius: 6px;
+	background: var(--memo-body);
+	color: #222222;
+}
+
+.sticky-memo-trash-top {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.sticky-memo-list .sticky-memo-trash-name {
+	display: flex;
+	flex: 1;
+	justify-content: flex-start;
+	min-width: 0;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.sticky-memo-trash-name span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.sticky-memo-trash-date {
+	flex: none;
+	color: #5c5c5c;
+	font-size: 12px;
+}
+
+.sticky-memo-trash-body {
+	padding: 5px 0 3px;
+	color: inherit;
+	font-size: 14px;
+	line-height: 1.6;
+	overflow-wrap: anywhere;
+	user-select: text;
+	cursor: text;
+}
+
+.sticky-memo-trash-body > :first-child {
+	margin-top: 0;
+}
+
+.sticky-memo-trash-body > :last-child {
+	margin-bottom: 0;
+}
+
+.sticky-memo-trash-body :is(ul, ol) {
+	margin-block: 0;
+	padding-inline-start: 1.5em;
+}
+
+.sticky-memo-trash-body > ul.contains-task-list {
+	padding-inline-start: 0;
+}
+
+.sticky-memo-trash-actions {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 6px;
+	margin-top: 5px;
+	font-size: 13px;
+}
+
+.sticky-memo-trash > .sticky-memo-trash-actions {
+	margin-bottom: 6px;
+}
+
+.sticky-memo-trash-actions em {
+	flex: 1;
+	color: #a3262a;
+	font-style: normal;
+}
+
+.theme-dark .sticky-memo-trash > .sticky-memo-trash-actions em {
+	color: var(--text-error);
+}
+
+.sticky-memo-list .sticky-memo-trash-item .sticky-memo-trash-button {
+	border-color: #d4d4d4;
+	background: #ffffff;
+	color: #222222;
+}
+
+.sticky-memo-list .sticky-memo-trash-item .sticky-memo-trash-button:hover {
+	background: #f1f1f1;
+}
+
+.sticky-memo-list .sticky-memo-trash .sticky-memo-trash-button.is-danger,
+.sticky-memo-list .sticky-memo-trash .sticky-memo-trash-button.is-danger:hover {
+	border-color: #b3292e;
+	background: #b3292e;
+	color: #ffffff;
+}
+
+.notice .sticky-memo-undo {
+	height: auto;
+	margin-left: 12px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+	color: inherit;
+	font-size: inherit;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	cursor: pointer;
+}
