@@ -1,7 +1,7 @@
 import { Component, Keymap, MarkdownRenderer } from "obsidian";
-import { memoBody } from "../../core/types";
+import { memoBody, type Point } from "../../core/types";
 import type { CardContext, CardPart } from "../../core/ui";
-import { MemoEditor } from "./editor";
+import { openInput, type MemoInput } from "./input";
 import { toggleTask } from "./tasks";
 
 /** 눌렀을 때 자기 할 일이 있어 입력 상태로 바꾸지 않는 것 */
@@ -11,7 +11,7 @@ const INTERACTIVE = "a.external-link, button, input, select, textarea, summary, 
 export class MemoBody implements CardPart {
 	private rendered: Component | null = null;
 	private renderedKey: string | null = null;
-	private editor: MemoEditor | null = null;
+	private editor: MemoInput | null = null;
 
 	constructor(private readonly card: CardContext) {
 		card.bodyEl.addClass("markdown-rendered");
@@ -32,12 +32,12 @@ export class MemoBody implements CardPart {
 		this.rendered?.unload();
 	}
 
-	private edit(): void {
+	private edit(at: Point | null = null): void {
 		if (this.editor) return this.editor.focus();
 		const { memos, memo, path, id, bodyEl } = this.card;
 		if (memo.folded) memos.update(path, id, { folded: false });
 		bodyEl.hide();
-		this.editor = new MemoEditor(this.card, () => this.stopEditing());
+		this.editor = openInput(this.card, () => this.stopEditing(), at);
 	}
 
 	private stopEditing(): void {
@@ -85,7 +85,7 @@ export class MemoBody implements CardPart {
 		const selection = target.win.getSelection();
 		if (selection && !selection.isCollapsed && this.card.bodyEl.contains(selection.anchorNode)) return;
 		event.preventDefault();
-		this.edit();
+		this.edit({ x: event.clientX, y: event.clientY });
 	}
 
 	private openLink(event: MouseEvent): boolean {

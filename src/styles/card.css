@@ -162,6 +162,50 @@
 	resize: none;
 }
 
+/* 노트 편집기의 여백과 줄 너비를 메모에 맞춘다. */
+.sticky-memo-live {
+	flex: 1;
+	min-height: 0;
+	cursor: text;
+}
+
+.sticky-memo-card .sticky-memo-live > .markdown-source-view.mod-cm6 {
+	--file-margins: 0;
+	--file-line-width: 100%;
+	--font-text-size: 15px;
+	--line-height-normal: 1.65;
+	--caret-color: #222222;
+	height: 100%;
+	background: transparent;
+	color: inherit;
+	font-size: inherit;
+}
+
+.sticky-memo-card .sticky-memo-live .cm-editor,
+.sticky-memo-card .sticky-memo-live .cm-gutters {
+	background: transparent;
+}
+
+.sticky-memo-card .sticky-memo-live > .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller {
+	padding: 2px 12px 12px;
+	line-height: inherit;
+}
+
+.sticky-memo-card .sticky-memo-live .cm-sizer,
+.sticky-memo-card .sticky-memo-live .cm-contentContainer,
+.sticky-memo-card .sticky-memo-live .cm-content {
+	max-width: none;
+	min-height: 0;
+	margin: 0;
+	padding: 0 !important;
+}
+
+/* 줄 번호와 접기 화살표를 놓을 자리가 메모에는 없다. */
+.sticky-memo-card .sticky-memo-live .cm-gutters,
+.sticky-memo-card .sticky-memo-live .cm-fold-indicator {
+	display: none;
+}
+
 .sticky-memo-card.is-folded .sticky-memo-input {
 	display: none;
 }
