@@ -7,8 +7,6 @@ export function toggleTask(text: string, index: number, total: number, checked: 
 	const tasks: number[] = [];
 	let fence: string | null = null;
 	lines.forEach((line, at) => {
-		// 첫 줄은 제목이라 체크박스로 그리지 않는다.
-		if (at === 0) return;
 		const mark = line.match(FENCE)?.[1];
 		if (fence) {
 			if (mark?.startsWith(fence)) fence = null;

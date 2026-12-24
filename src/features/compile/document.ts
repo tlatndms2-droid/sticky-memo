@@ -1,5 +1,5 @@
 import { COLORS } from "../../core/colors";
-import { memoTitle, type Memo } from "../../core/types";
+import { memoBody, memoTitle, type Memo } from "../../core/types";
 
 export type Mode = "one" | "each";
 
@@ -61,9 +61,12 @@ function shorten(name: string): string {
 	return short;
 }
 
-/** 제목으로 쓴 첫 줄을 뺀 글. 첫 줄의 들여쓰기는 목록의 단계일 수 있어 남긴다. */
+/** 제목 아래에 넣을 글. 첫 줄은 제목에 그대로 담겼을 때만 빼서 체크박스나 링크, 줄인 글이 사라지지 않게 한다. */
 function bodyOf(memo: Memo): string {
-	return closeFence(memo.text.split("\n").slice(1).join("\n").replace(/^(?:[^\S\n]*\n)+/, "").trimEnd());
+	const text = memoBody(memo);
+	const [first = "", ...rest] = text.split("\n");
+	const inTitle = first.replace(/^#{1,6} /, "").trim() === memoTitle(memo);
+	return closeFence((inTitle ? rest.join("\n") : text).replace(/^(?:[^\S\n]*\n)+/, "").trimEnd());
 }
 
 /** 닫지 않은 코드 블록이 있으면 닫는다. 그대로 두면 뒤에 오는 메모까지 코드가 된다. */

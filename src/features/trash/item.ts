@@ -1,6 +1,6 @@
 import { Component, MarkdownRenderer, type App } from "obsidian";
 import type { Memos } from "../../core/memos";
-import type { Memo } from "../../core/types";
+import { memoBody, type Memo } from "../../core/types";
 
 /** 삭제한 때를 휴지통에 적는 말로 바꾼다. */
 export function deletedText(at: string | undefined): string {
@@ -25,9 +25,9 @@ export class Peek extends Component {
 	}
 
 	onload(): void {
-		const text = this.memo.text.split("\n").slice(1).join("\n");
+		const text = memoBody(this.memo);
 		if (!text.trim()) {
-			this.el.setText("제목 아래에 쓴 내용이 없습니다.");
+			this.el.setText("쓴 내용이 없습니다.");
 			return;
 		}
 		MarkdownRenderer.render(this.app, text, this.el, this.path, this)

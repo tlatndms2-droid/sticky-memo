@@ -1,4 +1,4 @@
-import { Menu, setIcon } from "obsidian";
+import { Menu, Notice, setIcon } from "obsidian";
 import { COLORS } from "../../core/colors";
 import type { CardContext, CardPart } from "../../core/ui";
 import { openPalette } from "./palette";
@@ -54,6 +54,7 @@ export class HeaderButtons implements CardPart {
 		const { memos, memo, path, id, surface } = this.card;
 		if (memo.pinned) memos.unpin(path, [id]);
 		else memos.pin(path, [{ id, at: surface.clamp(surface.screenSpot(memo), { ...memo, pinned: true }) }]);
+		new Notice(memo.pinned ? "핀을 뺐습니다. 꽂기 전 자리로 돌아갔습니다." : "핀을 꽂았습니다. 스크롤해도 화면에 남습니다.");
 	}
 
 	private toggleFold(): void {

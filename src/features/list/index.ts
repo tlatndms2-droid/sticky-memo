@@ -18,6 +18,7 @@ export function registerList(plugin: StickyMemoPlugin): void {
 	// 같은 알림을 받는 화면 정리가 이 함수보다 늦게 불리므로, 그것이 끝난 뒤에 확인한다.
 	const prune = () => queueMicrotask(() => windows.forEach((list, surface) => !surface.panelLayer.isConnected && drop(surface, list)));
 
+	plugin.slots.listPanel = (surface) => windows.get(surface) ?? null;
 	plugin.slots.toolbar.push({
 		order: 30,
 		icon: () => "list",
@@ -39,5 +40,7 @@ export function registerList(plugin: StickyMemoPlugin): void {
 	plugin.registerEvent(workspace.on("file-open", prune));
 	plugin.registerEvent(workspace.on("active-leaf-change", prune));
 	plugin.registerEvent(plugin.memos.onChange((path) => windows.forEach((list, surface) => surface.path === path && list.render())));
+	// 색으로 거른 채 만들어도 새 메모가 목록에 보이게 한다.
+	plugin.registerEvent(plugin.memos.onAdd((path) => windows.forEach((list, surface) => surface.path === path && list.setFilter(null))));
 	plugin.register(() => windows.forEach((list, surface) => drop(surface, list)));
 }

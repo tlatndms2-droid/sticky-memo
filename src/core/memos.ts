@@ -45,6 +45,11 @@ export class Memos {
 		return this.events.on("change", (path) => callback(path as string));
 	}
 
+	/** 새 메모를 만들었을 때만 부른다. */
+	onAdd(callback: (path: string) => void): EventRef {
+		return this.events.on("add", (path) => callback(path as string));
+	}
+
 	offref(ref: EventRef): void {
 		this.events.offref(ref);
 	}
@@ -88,6 +93,7 @@ export class Memos {
 		const memo: Memo = { id: crypto.randomUUID(), text: "", color: "white", w: 290, h: 150, closed: false, folded: false, pinned: false, ...init };
 		this.hidden.delete(path);
 		this.change(path, (data) => data.memos.push(memo));
+		this.events.trigger("add", path);
 		return structuredClone(memo);
 	}
 

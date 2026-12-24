@@ -62,6 +62,8 @@ export class UiSlots {
 	readonly cardMenu: ((menu: Menu, card: CardContext) => void)[] = [];
 	readonly toolbar: ToolbarButton[] = [];
 	readonly listFooter: ListFooterButton[] = [];
+	/** 이 화면의 메모 목록. 아직 연 적이 없으면 null이다. */
+	listPanel: (surface: NoteSurface) => ListPanel | null = () => null;
 	/** 카드 내용을 그리는 기능이 있으면 true로 바꾼다. 그러면 기본 글 표시를 하지 않는다. */
 	bodyTaken = false;
 }

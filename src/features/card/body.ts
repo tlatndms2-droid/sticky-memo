@@ -1,4 +1,5 @@
 import { Component, Keymap, MarkdownRenderer } from "obsidian";
+import { memoBody } from "../../core/types";
 import type { CardContext, CardPart } from "../../core/ui";
 import { MemoEditor } from "./editor";
 import { toggleTask } from "./tasks";
@@ -6,7 +7,7 @@ import { toggleTask } from "./tasks";
 /** 눌렀을 때 자기 할 일이 있어 입력 상태로 바꾸지 않는 것 */
 const INTERACTIVE = "a.external-link, button, input, select, textarea, summary, audio, video, iframe, .callout-fold, .collapse-indicator";
 
-/** 첫 줄(제목)을 뺀 글을 마크다운으로 그리고, 누르면 입력창으로 바꾼다. */
+/** 메모 글을 마크다운으로 그리고, 누르면 입력창으로 바꾼다. */
 export class MemoBody implements CardPart {
 	private rendered: Component | null = null;
 	private renderedKey: string | null = null;
@@ -54,7 +55,7 @@ export class MemoBody implements CardPart {
 		this.rendered?.unload();
 		const component = (this.rendered = new Component());
 		component.load();
-		const text = memo.text.split("\n").slice(1).join("\n");
+		const text = memoBody(memo);
 		const old = [...bodyEl.childNodes];
 		const { scrollTop } = bodyEl;
 		const el = bodyEl.createDiv();
